@@ -1,0 +1,172 @@
+/* Define Futura */
+@font-face {
+    font-family: 'Futura';
+    src: url('fonts/Futura-Regular.woff2') format('woff2'),
+         url('fonts/Futura-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Define Sloop Script */
+@font-face {
+    font-family: 'Sloop Script';
+    src: url('fonts/SloopScript-Regular.woff2') format('woff2'),
+         url('fonts/SloopScript-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root { 
+    --viridian: #1A3C2E; 
+    --yellow: #FFD700; 
+}
+
+body { 
+    background-color: var(--viridian); 
+    color: white; 
+    font-family: 'Futura', sans-serif !important; /* Force this font */
+    margin: 0; 
+    padding: 20px; 
+}
+/* --- POMODORO & REWARD STYLES --- */
+.reward-btn { 
+    display: block; 
+    width: 100%; 
+    margin: 15px 0; 
+    font-size: 1.2rem; 
+    padding: 15px; 
+    background: rgba(0,0,0,0.2);
+    border: 2px solid var(--yellow);
+    color: white;
+}
+.reward-btn:hover { background: var(--yellow); color: var(--viridian); }
+
+.time-btn { 
+    display: inline-block; 
+    margin: 10px; 
+    width: 90px; 
+    height: 90px; 
+    border-radius: 50%; 
+    font-size: 1.2rem; 
+}
+
+.timer-text { 
+    font-size: 6rem; 
+    color: var(--yellow); 
+    font-weight: bold; 
+    margin: 30px 0; 
+    font-family: monospace; /* Keeps the numbers from jumping around */
+}
+/* --- LEVEL MAP STYLES --- */
+.map-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px 0;
+    margin: 20px 0;
+}
+
+/* The central connecting line */
+.map-container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 50%;
+    width: 6px;
+    background: rgba(255, 215, 0, 0.2); /* Dim yellow line */
+    transform: translateX(-50%);
+    z-index: 0;
+    border-radius: 5px;
+}
+
+.map-node-wrapper {
+    position: relative;
+    z-index: 1;
+    margin: 25px 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Stagger nodes left and right */
+.map-node-wrapper:nth-child(odd) { justify-content: flex-end; padding-right: 25%; }
+.map-node-wrapper:nth-child(even) { justify-content: flex-start; padding-left: 25%; }
+
+.map-node {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    font-family: 'Fredoka One', sans-serif;
+    transition: 0.3s;
+    position: relative;
+    border: 6px solid var(--viridian); /* Creates a gap effect from the line */
+}
+
+/* Node States */
+.node-completed {
+    background: var(--yellow);
+    color: var(--viridian);
+    box-shadow: 0 0 15px var(--yellow);
+}
+
+.node-active {
+    background: var(--viridian);
+    border-color: var(--yellow);
+    color: var(--yellow);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    animation: pulse 2s infinite;
+    cursor: pointer;
+}
+.node-active:hover { transform: scale(1.1); }
+
+.node-locked {
+    background: rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+}
+
+/* The text labels next to nodes */
+.node-label {
+    position: absolute;
+    width: 140px;
+    font-size: 1rem;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 8px 12px;
+    border-radius: 8px;
+    word-wrap: break-word;
+}
+.map-node-wrapper:nth-child(odd) .node-label { right: 80px; text-align: right; }
+.map-node-wrapper:nth-child(even) .node-label { left: 80px; text-align: left; }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+/* --- MANUAL STYLES --- */
+.manual-box {
+    background: rgba(0,0,0,0.4);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--yellow);
+}
+.manual-box h3 { color: var(--yellow); margin-top: 0; }
+.screen { display: block; max-width: 700px; margin: 0 auto; text-align: center; }
+.card { background: rgba(0,0,0,0.3); padding: 20px; border-radius: 15px; margin: 10px 0; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+button { background-color: var(--yellow); color: var(--viridian); border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 5px; }
+input { padding: 10px; border-radius: 5px; border: none; color: black; margin-bottom: 5px; }
+h1 { font-size: 3rem; }
