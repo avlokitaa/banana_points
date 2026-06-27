@@ -2,6 +2,8 @@ const app = document.getElementById('app-container');
 let state = { tasks: [], rewards: [], points: 0, activeReward: "" };
 let timerSeconds = 0;
 let timerInterval = null;
+let monkeyInterval = null;
+let monkeyCooldown = false;
 
 function render() {
     if (!window.currentScreen) window.currentScreen = 'welcome';
@@ -18,7 +20,7 @@ function render() {
             </div>
         `;
     } 
-    // 2. USER MANUAL SCREEN (NEW)
+    // 2. USER MANUAL SCREEN
     else if (window.currentScreen === 'manual') {
         app.innerHTML = `
             <div class="screen">
@@ -31,17 +33,17 @@ function render() {
                 
                 <div class="manual-box">
                     <h3>1. Set Your Goals & Rewards</h3>
-                    <p>Start by adding the tasks you need to finish (e.g., "Read Chapter 1"). Because of the Banana Points system, you <b>must enter an even number of tasks</b>. Then, add the rewards you want to earn (e.g., "Watch YouTube", "Play a game").</p>
+                    <p>Start by adding the tasks you need to finish. You <b>must enter an even number of tasks</b>. Then, add the rewards you want to earn.</p>
                 </div>
                 
                 <div class="manual-box">
                     <h3>2. The Adventure Map</h3>
-                    <p>Your tasks are converted into a Level-Up Map. You can only unlock and click the <b>glowing yellow node</b>. Future levels remain locked until you beat the current one.</p>
+                    <p>Your tasks become a Level-Up Map. You can only click the <b>glowing yellow node</b>. Future levels remain locked until you beat the current one.</p>
                 </div>
                 
                 <div class="manual-box">
                     <h3>3. The Pomodoro Reward</h3>
-                    <p>Every time you clear 2 levels (2 Banana Points), you unlock a reward phase! Pick your reward, set a timer (5 to 60 minutes), and enjoy your break. The map will be hidden until your break is over.</p>
+                    <p>Every time you clear 2 levels, you unlock a reward phase! Pick your reward, set a timer, and enjoy your break. The map will be hidden until your break is over.</p>
                 </div>
             </div>
         `;
@@ -70,10 +72,16 @@ function render() {
             </div>
         `;
     } 
-    // 4. DASHBOARD / MAP SCREEN
+    // 4. DASHBOARD / MAP SCREEN (Added the Monkey Mascot here!)
     else if (window.currentScreen === 'dashboard') {
         app.innerHTML = `
-            <div class="screen">
+            <div class="screen" style="position: relative;">
+                
+                <div id="mascotMonkey" class="monkey-container" style="top: 80%; left: 80%;" onclick="pullMonkey()">
+                    <div class="monkey-speech">Stop getting distracted! 🐒</div>
+                    <img src="cutemonkey.png" alt="Monkey Mascot" class="monkey-img">
+                </div>
+                
                 <h2>🍌 Points: ${state.points}</h2>
                 <p style="color: #ccc; margin-bottom: 20px;">Click the glowing node to clear the level!</p>
                 
@@ -83,7 +91,8 @@ function render() {
                 <button onclick="tryFinishAdventure()" style="background: transparent; border: 2px solid var(--yellow); color: var(--yellow);">End Adventure</button>
             </div>
         `;
-        renderMap(); // Calls the new Map function
+        renderMap(); 
+        startMonkey(); // Triggers the movement logic
     }
     // 5. REWARD SELECTION SCREEN
     else if (window.currentScreen === 'rewardSelection') {
@@ -115,13 +124,16 @@ function render() {
             </div>
         `;
     }
-    // 7. ACTIVE TIMER SCREEN
+    // 7. ACTIVE TIMER SCREEN (Added the Video here!)
     else if (window.currentScreen === 'activeTimer') {
         app.innerHTML = `
-            <div class="screen" style="margin-top: 15vh;">
+            <div class="screen" style="margin-top: 5vh;">
                 <h2>Enjoy your break!</h2>
-                <p style="font-size: 1.5rem; color: #ccc;">${state.activeReward}</p>
-                <div id="timerDisplay" class="timer-text">--:--</div>
+                <p style="font-size: 1.5rem; color: #ccc; margin-bottom: 20px;">${state.activeReward}</p>
+                <video src="eatingbanana.mp4" autoplay loop controls style="width: 100%; max-width: 500px; border-radius: 15px; border: 3px solid var(--yellow); margin-bottom: 20px; background: black;"></video>
+                
+                <div id="timerDisplay" class="timer-text" style="margin-top: 0;">--:--</div>
+                
                 <button onclick="endTimer()" style="background: transparent; border: 1px solid var(--yellow); color: var(--yellow);">Skip Break / Back to Work</button>
             </div>
         `;
@@ -138,9 +150,42 @@ function render() {
         `;
     }
 }
+function startMonkey() {
+    clearInterval(monkeyInterval); 
+    monkeyInterval = setInterval(() => {
+        const monkey = document.getElementById('mascotMonkey');
+        if (monkey) {
+            const maxX = window.innerWidth - 120;
+            const maxY = window.innerHeight - 120;
+            const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+            monkey.style.top = randomY + 'px';
+            monkey.style.left = randomX + 'px';
+        }
+    }, 5000);
+}
+function pullMonkey() {
+    if (monkeyCooldown) {
+        alert("The monkey is tired of being pulled! Wait 5 minutes.");
+        return;
+    }
 
+    // Trigger the "Annoying" state
+    const speech = document.querySelector('.monkey-speech');
+    const originalText = speech.innerText;
+    
+    speech.innerText = "Gosh, you're annoying!";
+    monkeyCooldown = true;
+
+    // Reset after 5 minutes (300,000 milliseconds)
+    setTimeout(() => {
+        monkeyCooldown = false;
+        speech.innerText = originalText;
+    }, 300000); 
+}
 // --- NAVIGATION & ADD LOGIC ---
 function navigate(screen) {
+    clearInterval(monkeyInterval);
     window.currentScreen = screen;
     render();
 }

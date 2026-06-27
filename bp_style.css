@@ -165,8 +165,69 @@ body {
     border-left: 4px solid var(--yellow);
 }
 .manual-box h3 { color: var(--yellow); margin-top: 0; }
+/* Mascot Animation */
+@keyframes floatMascot {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+/* --- MONKEY SPEECH BUBBLE --- */
+.monkey-container {
+    position: fixed;
+    z-index: 50;
+    transition: top 1.5s ease-in-out, left 1.5s ease-in-out;
+    cursor: pointer;
+}
+
+.monkey-img {
+    width: 120px;
+    animation: floatMascot 3s ease-in-out infinite;
+}
+
+.monkey-speech {
+    visibility: hidden;
+    opacity: 0;
+    background-color: white;
+    color: var(--viridian);
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 12px;
+    position: absolute;
+    bottom: 110%; /* Positions it right above the monkey's head */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+/* The little triangle pointer pointing down to the monkey */
+.monkey-speech::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -8px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+}
+
+/* Show the bubble when hovering over the container */
+.monkey-container:hover .monkey-speech {
+    visibility: visible;
+    opacity: 1;
+}
 .screen { display: block; max-width: 700px; margin: 0 auto; text-align: center; }
 .card { background: rgba(0,0,0,0.3); padding: 20px; border-radius: 15px; margin: 10px 0; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+.monkey-container {
+    cursor: grab; /* Shows a hand icon when hovering */
+}
+.monkey-container:active {
+    cursor: grabbing; /* Shows a 'grabbing' hand when clicking/pulling */
+}
 button { background-color: var(--yellow); color: var(--viridian); border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 5px; }
 input { padding: 10px; border-radius: 5px; border: none; color: black; margin-bottom: 5px; }
 h1 { font-size: 3rem; }
